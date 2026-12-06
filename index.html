@@ -206,6 +206,29 @@
     border-top: 1px solid var(--line);
   }
   footer p { margin: 2px 0; }
+  .terms { color: var(--green-dark); font-size: 15px; line-height: 1.8; text-wrap: pretty; }
+  @media (max-width: 560px) {
+    .terms { text-align: left; }
+    .terms br { display: none; }
+    .terms span { display: block; margin-bottom: 4px; }
+  }
+  .apply {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin: 12px 0 14px;
+    padding: 8px 22px;
+    font-family: var(--font-bold);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--card);
+    background: var(--green);
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .apply:active { transform: scale(.98); }
+  .apply:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 3px; }
+  @media (hover: hover) { .apply:hover { background: var(--green-dark); } }
 
   @media (prefers-reduced-motion: reduce) {
     .card, .skeleton { transition: none; animation: none; }
@@ -236,7 +259,10 @@
 
 <footer>
   <div class="wrap">
-    <p>授業や家庭学習でご自由にお使いください。</p>
+    <p class="terms"><span>このサイトのアプリをお使いになる際は、事前にご連絡ください。</span><br>
+      <span>直接お会いできる方は、声をかけていただければ大丈夫です。</span><br>
+      <span>それ以外の方は、利用申請フォームからご連絡ください。</span></p>
+    <a class="apply" href="https://docs.google.com/forms/d/e/1FAIpQLSdnHcpn4HeFQjW9YGhLVxtIGZpw4rLzQl01rIAVtQ9Vf15TSQ/viewform" target="_blank" rel="noopener">利用申請フォーム →</a>
     <p>&copy; <span id="year">2026</span> mathweather</p>
   </div>
 </footer>
