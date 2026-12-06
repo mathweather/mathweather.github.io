@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mathweatherの数学倉庫html編</title>
+<meta name="description" content="公立中学校教員が授業で使える数学アプリを作っています">
+<meta name="theme-color" content="#f4f1e6">
+<meta name="apple-mobile-web-app-title" content="mathweather">
+<meta name="application-name" content="mathweather">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #f4f1e6;
+    --card: #fbf9f2;
+    --green: #2f5446;
+    --green-dark: #1f3a30;
+    --mint: #dbe9e0;
+    --mint-deep: #c9ddd1;
+    --line: #e3ddca;
+    --muted: #5d6c63;
+    --font: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", "Hiragino Maru Gothic Pro",
+            "UD Digi Kyokasho NK-R", "UD デジタル 教科書体 NK-R",
+            "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    --font-bold: "Hiragino Maru Gothic ProN", "ヒラギノ丸ゴ ProN", "Hiragino Maru Gothic Pro",
+            "UD Digi Kyokasho NK-B", "UD デジタル 教科書体 NK-B",
+            "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--font);
+    font-size: 16px;
+    color: var(--green-dark);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  /* 上部 */
+  header .wrap {
+    padding-top: max(28px, calc(env(safe-area-inset-top) + 16px));
+    padding-bottom: 22px;
+  }
+  .badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 3px 14px;
+    font-family: var(--font-bold);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--green);
+    background: var(--mint);
+    border: 1px solid var(--mint-deep);
+    border-radius: 999px;
+    letter-spacing: .06em;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-bold);
+    font-weight: 700;
+    font-size: clamp(26px, 7.2vw, 44px);
+    line-height: 1.3;
+    letter-spacing: .03em;
+    color: var(--green-dark);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1 .owner { display: block; font-size: .62em; color: var(--green); letter-spacing: .02em; }
+  .lead {
+    margin: 10px 0 0;
+    font-size: clamp(15px, 4vw, 17px);
+    color: var(--muted);
+  }
+
+  /* 一覧 */
+  main .wrap { padding-top: 8px; padding-bottom: 36px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-bold);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--green);
+  }
+  .count {
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 12px;
+  }
+  .count:empty { display: none; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 16px 16px 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 1px 0 rgba(47, 84, 70, .04);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease, background-color .1s ease;
+  }
+  .card .body { flex: 1; min-width: 0; }
+  .card h3 {
+    margin: 0;
+    font-family: var(--font-bold);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--green-dark);
+    overflow-wrap: anywhere;
+  }
+  .card p {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .card .chev {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 22px;
+    line-height: 1;
+    font-family: var(--font-bold);
+    padding-bottom: 2px;
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(47, 84, 70, .12);
+    }
+    .card:hover .chev { background: var(--green); color: var(--card); }
+  }
+  .card:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .card:active { background: var(--mint); transform: scale(.99); }
+
+  .skeleton {
+    min-height: 76px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(90deg, #efebdd 0%, #f9f7ef 50%, #efebdd 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  .notice {
+    margin: 0 0 14px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: var(--green-dark);
+    background: var(--mint);
+    border-radius: 14px;
+  }
+  .notice[hidden] { display: none; }
+  .empty { color: var(--muted); }
+
+  footer { color: var(--muted); font-size: 14px; }
+  footer .wrap {
+    padding-top: 20px;
+    padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px));
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+  footer p { margin: 2px 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .skeleton { transition: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="badge">授業で使える</p>
+    <h1><span class="owner">mathweatherの</span>数学倉庫html編</h1>
+    <p class="lead">公立中学校教員が授業で使える数学アプリを作っています</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>アプリ一覧</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="notice" id="notice" hidden></p>
+    <div class="grid" id="grid" aria-live="polite">
+      <div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>授業や家庭学習でご自由にお使いください。</p>
+    <p>&copy; <span id="year">2026</span> mathweather</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CACHE_KEY = 'portal-apps-cache-v1';
+  var CACHE_TTL = 60 * 60 * 1000; // 1時間
+
+  // ユーザー名はURLから決める（例: mathweather.github.io → mathweather）
+  // 手元で確認するときは ?user=名前 を付ける
+  function getUser() {
+    var m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+    if (m) return m[1];
+    try { return new URLSearchParams(location.search).get('user') || ''; } catch (e) { return ''; }
+  }
+
+  // 公開中アプリだけを選んで新しい順に並べる（ポータル自身は除く）
+  function pickApps(repos, user) {
+    var self = (user + '.github.io').toLowerCase();
+    return repos
+      .filter(function (r) {
+        return r && r.has_pages && !r.fork && !r.archived && !r.private &&
+          String(r.name).toLowerCase() !== self;
+      })
+      .map(function (r) {
+        return { name: r.name, created: r.created_at || '', description: r.description || '' };
+      })
+      .sort(function (a, b) { return a.created < b.created ? 1 : a.created > b.created ? -1 : 0; });
+  }
+
+  // 手直しメモを当てはめる
+  function applyEdits(apps, edits) {
+    edits = edits || {};
+    var hide = Array.isArray(edits.hide) ? edits.hide.map(function (s) { return String(s).toLowerCase(); }) : [];
+    var over = (edits.apps && typeof edits.apps === 'object') ? edits.apps : {};
+    return apps
+      .filter(function (a) { return hide.indexOf(String(a.name).toLowerCase()) === -1; })
+      .map(function (a) {
+        var o = over[a.name] || {};
+        return {
+          name: a.name,
+          title: (typeof o.name === 'string' && o.name.trim()) ? o.name.trim() : (a.title || a.name),
+          description: (typeof o.description === 'string') ? o.description : (a.description || '')
+        };
+      });
+  }
+
+  // HTMLから<title>を取り出す
+  function extractTitle(html) {
+    var m = String(html).match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    if (!m) return '';
+    var t = document.createElement('textarea');
+    t.innerHTML = m[1];
+    return t.value.replace(/\s+/g, ' ').trim();
+  }
+
+  function readCache(user) {
+    try {
+      var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (c && c.user === user && Array.isArray(c.apps)) return c;
+    } catch (e) {}
+    return null;
+  }
+  function writeCache(user, apps) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ user: user, time: Date.now(), apps: apps })); } catch (e) {}
+  }
+
+  function fetchJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
+
+  function loadEdits() {
+    return fetchJSON('apps.json').catch(function () { return {}; });
+  }
+
+  function fetchTitle(user, name) {
+    return fetch('https://' + user + '.github.io/' + encodeURIComponent(name) + '/')
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(extractTitle)
+      .catch(function () { return ''; });
+  }
+
+  function fetchApps(user) {
+    return fetchJSON('https://api.github.com/users/' + encodeURIComponent(user) + '/repos?per_page=100&type=owner')
+      .then(function (repos) {
+        if (!Array.isArray(repos)) throw new Error('unexpected');
+        var apps = pickApps(repos, user);
+        return Promise.all(apps.map(function (a) {
+          return fetchTitle(user, a.name).then(function (t) { a.title = t; return a; });
+        }));
+      });
+  }
+
+  function render(user, apps, edits) {
+    var list = applyEdits(apps, edits);
+    var grid = document.getElementById('grid');
+    grid.textContent = '';
+    document.getElementById('count').textContent = list.length + '件';
+    if (!list.length) {
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'まだアプリがありません。';
+      grid.appendChild(p);
+      return;
+    }
+    list.forEach(function (a) {
+      var card = document.createElement('a');
+      card.className = 'card';
+      card.href = 'https://' + user + '.github.io/' + encodeURIComponent(a.name) + '/';
+      var body = document.createElement('div');
+      body.className = 'body';
+      var h = document.createElement('h3');
+      h.textContent = a.title;
+      body.appendChild(h);
+      if (a.description) {
+        var d = document.createElement('p');
+        d.textContent = a.description;
+        body.appendChild(d);
+      }
+      card.appendChild(body);
+      var o = document.createElement('span');
+      o.className = 'chev';
+      o.setAttribute('aria-hidden', 'true');
+      o.textContent = '›';
+      card.appendChild(o);
+      grid.appendChild(card);
+    });
+  }
+
+  function showNotice(msg) {
+    var n = document.getElementById('notice');
+    n.textContent = msg;
+    n.hidden = !msg;
+  }
+
+  function showError() {
+    document.getElementById('grid').textContent = '';
+    document.getElementById('count').textContent = '';
+    showNotice('アプリ一覧を読み込めませんでした。時間をおいて再読み込みしてください。');
+  }
+
+  // テスト用に公開
+  window.__portal = { pickApps: pickApps, applyEdits: applyEdits, extractTitle: extractTitle };
+
+  function start() {
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var user = getUser();
+    if (!user) { showError(); return; }
+    var cache = readCache(user);
+    var fresh = cache && (Date.now() - cache.time < CACHE_TTL);
+
+    loadEdits().then(function (edits) {
+      if (fresh) { render(user, cache.apps, edits); return; }
+      if (cache) render(user, cache.apps, edits); // 取得中は前回の一覧を先に表示
+      return fetchApps(user).then(function (apps) {
+        writeCache(user, apps);
+        showNotice('');
+        render(user, apps, edits);
+      }).catch(function () {
+        if (cache) showNotice('最新の一覧を取得できなかったため、前回の一覧を表示しています。');
+        else showError();
+      });
+    });
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
