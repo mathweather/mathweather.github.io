@@ -1,11 +1,19 @@
 {
-  "_説明": "手直しメモ。hide に書いたリポジトリ名は一覧に出ません。apps に書くと表示名(name)と説明文(description)を上書きできます。書いていないアプリは自動の内容のまま表示されます。",
+  "_説明": "手直しメモ。hide に書いたリポジトリ名は一覧に出ません。apps に書くと表示名(name)と説明文(description)を上書きできます。categories にはアプリの分類（小学生・中1・中2・中3・高校・その他）を書きます。分類を書いていないアプリは「その他」に入ります。書いていないアプリは自動の内容のまま表示されます。",
   "_例": {
     "hide": ["test-app"],
     "apps": {
       "seihusokusan": { "name": "正負速算フラッシュ", "description": "正負の数の計算をフラッシュ形式で練習" }
+    },
+    "categories": {
+      "seihusokusan": "中1"
     }
   },
   "hide": [],
-  "apps": {}
+  "apps": {},
+  "categories": {
+    "anzanapli": "小学生",
+    "seihusokusan": "中1",
+    "mojitosikisokusan": "中1"
+  }
 }

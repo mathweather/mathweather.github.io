@@ -111,6 +111,26 @@
   }
   .count:empty { display: none; }
 
+  /* 学年ごとのまとまり */
+  .cat + .cat { margin-top: 26px; }
+  .cat-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+  }
+  .cat-head h3 {
+    margin: 0;
+    font-family: var(--font-bold);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--green);
+    padding-left: 10px;
+    border-left: 4px solid var(--green);
+    line-height: 1.3;
+  }
+  .cat-head .count { font-size: 13px; }
+
   .grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -138,7 +158,7 @@
     transition: transform .15s ease, box-shadow .15s ease, background-color .1s ease;
   }
   .card .body { flex: 1; min-width: 0; }
-  .card h3 {
+  .card h4 {
     margin: 0;
     font-family: var(--font-bold);
     font-weight: 700;
@@ -252,8 +272,8 @@
       <span class="count" id="count"></span>
     </div>
     <p class="notice" id="notice" hidden></p>
-    <div class="grid" id="grid" aria-live="polite">
-      <div class="skeleton"></div><div class="skeleton"></div>
+    <div id="list" aria-live="polite">
+      <div class="grid"><div class="skeleton"></div><div class="skeleton"></div></div>
     </div>
   </div>
 </main>
@@ -302,6 +322,10 @@
     edits = edits || {};
     var hide = Array.isArray(edits.hide) ? edits.hide.map(function (s) { return String(s).toLowerCase(); }) : [];
     var over = (edits.apps && typeof edits.apps === 'object') ? edits.apps : {};
+    var cats = {};
+    if (edits.categories && typeof edits.categories === 'object') {
+      Object.keys(edits.categories).forEach(function (k) { cats[k.toLowerCase()] = edits.categories[k]; });
+    }
     return apps
       .filter(function (a) { return hide.indexOf(String(a.name).toLowerCase()) === -1; })
       .map(function (a) {
@@ -309,9 +333,29 @@
         return {
           name: a.name,
           title: (typeof o.name === 'string' && o.name.trim()) ? o.name.trim() : (a.title || a.name),
-          description: (typeof o.description === 'string') ? o.description : (a.description || '')
+          description: (typeof o.description === 'string') ? o.description : (a.description || ''),
+          category: normalizeCategory(cats[String(a.name).toLowerCase()])
         };
       });
+  }
+
+  // 分類（この順番で表示。書いていない・知らない分類は「その他」）
+  var CATEGORIES = ['小学生', '中1', '中2', '中3', '高校', 'その他'];
+  function normalizeCategory(c) {
+    if (typeof c !== 'string') return 'その他';
+    c = c.replace(/[０-９]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); })
+      .replace(/\s+/g, '');
+    if (c === '小学校') c = '小学生';
+    if (/^中学?[1-3]年?$/.test(c)) c = '中' + c.match(/[1-3]/)[0];
+    if (c === '高校生' || c === '高等学校') c = '高校';
+    return CATEGORIES.indexOf(c) === -1 ? 'その他' : c;
+  }
+
+  // 分類ごとにまとめる（アプリが無い分類は入れない）
+  function groupApps(list) {
+    return CATEGORIES.map(function (cat) {
+      return { category: cat, apps: list.filter(function (a) { return a.category === cat; }) };
+    }).filter(function (g) { return g.apps.length > 0; });
   }
 
   // HTMLから<title>を取り出す
@@ -365,38 +409,58 @@
 
   function render(user, apps, edits) {
     var list = applyEdits(apps, edits);
-    var grid = document.getElementById('grid');
-    grid.textContent = '';
+    var box = document.getElementById('list');
+    box.textContent = '';
     document.getElementById('count').textContent = list.length + '件';
     if (!list.length) {
       var p = document.createElement('p');
       p.className = 'empty';
       p.textContent = 'まだアプリがありません。';
-      grid.appendChild(p);
+      box.appendChild(p);
       return;
     }
-    list.forEach(function (a) {
-      var card = document.createElement('a');
-      card.className = 'card';
-      card.href = 'https://' + user + '.github.io/' + encodeURIComponent(a.name) + '/';
-      var body = document.createElement('div');
-      body.className = 'body';
-      var h = document.createElement('h3');
-      h.textContent = a.title;
-      body.appendChild(h);
-      if (a.description) {
-        var d = document.createElement('p');
-        d.textContent = a.description;
-        body.appendChild(d);
-      }
-      card.appendChild(body);
-      var o = document.createElement('span');
-      o.className = 'chev';
-      o.setAttribute('aria-hidden', 'true');
-      o.textContent = '›';
-      card.appendChild(o);
-      grid.appendChild(card);
+    groupApps(list).forEach(function (g) {
+      var sec = document.createElement('section');
+      sec.className = 'cat';
+      var head = document.createElement('div');
+      head.className = 'cat-head';
+      var ht = document.createElement('h3');
+      ht.textContent = g.category;
+      var cn = document.createElement('span');
+      cn.className = 'count';
+      cn.textContent = g.apps.length + '件';
+      head.appendChild(ht);
+      head.appendChild(cn);
+      sec.appendChild(head);
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+      g.apps.forEach(function (a) { grid.appendChild(makeCard(user, a)); });
+      sec.appendChild(grid);
+      box.appendChild(sec);
     });
+  }
+
+  function makeCard(user, a) {
+    var card = document.createElement('a');
+    card.className = 'card';
+    card.href = 'https://' + user + '.github.io/' + encodeURIComponent(a.name) + '/';
+    var body = document.createElement('div');
+    body.className = 'body';
+    var h = document.createElement('h4');
+    h.textContent = a.title;
+    body.appendChild(h);
+    if (a.description) {
+      var d = document.createElement('p');
+      d.textContent = a.description;
+      body.appendChild(d);
+    }
+    card.appendChild(body);
+    var o = document.createElement('span');
+    o.className = 'chev';
+    o.setAttribute('aria-hidden', 'true');
+    o.textContent = '›';
+    card.appendChild(o);
+    return card;
   }
 
   function showNotice(msg) {
@@ -406,13 +470,13 @@
   }
 
   function showError() {
-    document.getElementById('grid').textContent = '';
+    document.getElementById('list').textContent = '';
     document.getElementById('count').textContent = '';
     showNotice('アプリ一覧を読み込めませんでした。時間をおいて再読み込みしてください。');
   }
 
   // テスト用に公開
-  window.__portal = { pickApps: pickApps, applyEdits: applyEdits, extractTitle: extractTitle };
+  window.__portal = { pickApps: pickApps, applyEdits: applyEdits, extractTitle: extractTitle, normalizeCategory: normalizeCategory, groupApps: groupApps };
 
   function start() {
     document.getElementById('year').textContent = new Date().getFullYear();
