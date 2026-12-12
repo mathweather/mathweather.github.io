@@ -269,11 +269,25 @@
   <div class="wrap">
     <div class="section-head">
       <h2>アプリ一覧</h2>
-      <span class="count" id="count"></span>
+      <span class="count" id="count">6件</span>
     </div>
     <p class="notice" id="notice" hidden></p>
     <div id="list" aria-live="polite">
-      <div class="grid"><div class="skeleton"></div><div class="skeleton"></div></div>
+      <!-- 書き込み済みの一覧（検索サイト向け）。開いた後は最新の一覧に自動で差しかわる。アプリを増やしたらここも更新する -->
+      <section class="cat"><div class="cat-head"><h3>小学生</h3><span class="count">1件</span></div><div class="grid">
+        <a class="card" href="/anzanapli/"><div class="body"><h4>フラッシュ暗算</h4></div><span class="chev" aria-hidden="true">›</span></a>
+      </div></section>
+      <section class="cat"><div class="cat-head"><h3>中1</h3><span class="count">3件</span></div><div class="grid">
+        <a class="card" href="/ichijihouteisikisokumon/"><div class="body"><h4>方程式速算フラッシュ</h4></div><span class="chev" aria-hidden="true">›</span></a>
+        <a class="card" href="/mojitosikisokusan/"><div class="body"><h4>文字式速算フラッシュ</h4></div><span class="chev" aria-hidden="true">›</span></a>
+        <a class="card" href="/seihusokusan/"><div class="body"><h4>正負速算フラッシュ</h4></div><span class="chev" aria-hidden="true">›</span></a>
+      </div></section>
+      <section class="cat"><div class="cat-head"><h3>中2</h3><span class="count">1件</span></div><div class="grid">
+        <a class="card" href="/renrituhouteisiki/"><div class="body"><h4>連立方程式 速算フラッシュ</h4></div><span class="chev" aria-hidden="true">›</span></a>
+      </div></section>
+      <section class="cat"><div class="cat-head"><h3>その他</h3><span class="count">1件</span></div><div class="grid">
+        <a class="card" href="/sikakunomondai/"><div class="body"><h4>□の計算 速算フラッシュ</h4></div><span class="chev" aria-hidden="true">›</span></a>
+      </div></section>
     </div>
   </div>
 </main>
@@ -469,7 +483,14 @@
     n.hidden = !msg;
   }
 
+  // 書き込み済みの一覧があるか
+  function hasStaticList() {
+    return !!document.querySelector('#list .card');
+  }
+
   function showError() {
+    // 書き込み済みの一覧があれば、それをそのまま見せる
+    if (hasStaticList()) return;
     document.getElementById('list').textContent = '';
     document.getElementById('count').textContent = '';
     showNotice('アプリ一覧を読み込めませんでした。時間をおいて再読み込みしてください。');
