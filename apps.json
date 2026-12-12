@@ -10,7 +10,14 @@
     }
   },
   "hide": [],
-  "apps": {},
+  "apps": {
+    "anzanapli": { "name": "フラッシュ暗算" },
+    "seihusokusan": { "name": "正負速算フラッシュ" },
+    "mojitosikisokusan": { "name": "文字式速算フラッシュ" },
+    "ichijihouteisikisokumon": { "name": "方程式速算フラッシュ" },
+    "renrituhouteisiki": { "name": "連立方程式 速算フラッシュ" },
+    "sikakunomondai": { "name": "□の計算 速算フラッシュ" }
+  },
   "categories": {
     "anzanapli": "小学生",
     "seihusokusan": "中1",
