@@ -422,13 +422,15 @@
     var fresh = cache && (Date.now() - cache.time < CACHE_TTL);
 
     loadEdits().then(function (edits) {
-      if (fresh) { render(user, cache.apps, edits); return; }
-      if (cache) render(user, cache.apps, edits); // 取得中は前回の一覧を先に表示
+      // 前回の一覧を先に出しておき、裏で毎回最新を取りに行って差しかえる
+      if (cache) render(user, cache.apps, edits);
       return fetchApps(user).then(function (apps) {
         writeCache(user, apps);
         showNotice('');
         render(user, apps, edits);
       }).catch(function () {
+        // 取れなくても、前回の一覧が新しめ（1時間以内）なら何も言わずにそのまま使う
+        if (fresh) return;
         if (cache) showNotice('最新の一覧を取得できなかったため、前回の一覧を表示しています。');
         else showError();
       });
