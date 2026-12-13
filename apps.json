@@ -17,7 +17,8 @@
     "ichijihouteisikisokumon": { "name": "方程式速算フラッシュ" },
     "renrituhouteisiki": { "name": "連立方程式 速算フラッシュ" },
     "sikakunomondai": { "name": "□の計算 速算フラッシュ" },
-    "hyakumasukeisan": { "name": "百マス計算" }
+    "hyakumasukeisan": { "name": "百マス計算" },
+    "hyakuwariplus": { "name": "百割プラス" }
   },
   "categories": {
     "anzanapli": "小学生",
@@ -26,6 +27,7 @@
     "ichijihouteisikisokumon": "中1",
     "renrituhouteisiki": "中2",
     "sikakunomondai": "その他",
-    "hyakumasukeisan": "小学生"
+    "hyakumasukeisan": "小学生",
+    "hyakuwariplus": "小学生"
   }
 }
