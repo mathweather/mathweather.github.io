@@ -19,7 +19,8 @@
     "sikakunomondai": { "name": "□の計算 速算フラッシュ" },
     "hyakumasukeisan": { "name": "百マス計算" },
     "hyakuwariplus": { "name": "百割プラス" },
-    "sannkakuhi": { "name": "三角比（度数法）速算フラッシュ" }
+    "sannkakuhi": { "name": "三角比（度数法）速算フラッシュ" },
+    "sankakuhikodoho": { "name": "三角関数（弧度法）速算フラッシュ" }
   },
   "categories": {
     "anzanapli": "小学生",
@@ -30,6 +31,7 @@
     "sikakunomondai": "その他",
     "hyakumasukeisan": "小学生",
     "hyakuwariplus": "小学生",
-    "sannkakuhi": "高校数学"
+    "sannkakuhi": "高校数学",
+    "sankakuhikodoho": "高校数学"
   }
 }
