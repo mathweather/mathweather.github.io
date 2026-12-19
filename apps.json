@@ -9,7 +9,7 @@
       "seihusokusan": "中1"
     }
   },
-  "hide": ["enshuritu", "gamesite"],
+  "hide": ["enshuritu", "gamesite", "wuirry"],
   "apps": {
     "anzanapli": { "name": "フラッシュ暗算" },
     "seihusokusan": { "name": "正負速算フラッシュ" },
